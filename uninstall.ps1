@@ -10,7 +10,7 @@ if (-not $uv) {
     ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 if (-not $uv) {
-    throw "uv was not found. Reinstall uv or run uninstall.py with Python 3.10+."
+    throw "uv was not found. Reinstall uv or run uninstall.py with Python 3.11+."
 }
 
 $uninstallPy = Join-Path $PSScriptRoot "uninstall.py"

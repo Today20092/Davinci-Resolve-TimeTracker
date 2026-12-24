@@ -9,7 +9,7 @@ if [ -z "$uv_bin" ]; then
     done
 fi
 if [ -z "$uv_bin" ]; then
-    echo "uv was not found. Reinstall uv or run uninstall.py with Python 3.10+." >&2
+    echo "uv was not found. Reinstall uv or run uninstall.py with Python 3.11+." >&2
     exit 1
 fi
 
