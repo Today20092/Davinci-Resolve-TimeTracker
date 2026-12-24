@@ -18,8 +18,7 @@ Keep the cross-platform boundary this small:
 
 ```python
 class IdleProbe(Protocol):
-    def idle_seconds(self) -> float | None:
-        ...
+    def idle_seconds(self) -> float | None: ...
 ```
 
 `None` means the platform probe is unavailable or failed. The Session Engine can then avoid silently treating unknown idle state as active work.

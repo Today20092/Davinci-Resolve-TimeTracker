@@ -50,6 +50,7 @@ scripting connection. Then run this, adapting the checkout path:
 
 ```python
 import runpy
+
 _ = runpy.run_path(
     r"C:\path\to\checkout\scripts\native_ui_probe.py",
     init_globals={"resolve": resolve, "fusion": fusion, "bmd": bmd},
