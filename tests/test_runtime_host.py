@@ -450,7 +450,7 @@ class RuntimeProcessTest(unittest.TestCase):
                 base = f"http://127.0.0.1:{info['port']}"
                 with urlopen(base + "/health", timeout=0.2):
                     return base
-            except (OSError, ValueError):
+            except OSError, ValueError:
                 time.sleep(0.05)
         self.fail("runtime did not become ready")
 
