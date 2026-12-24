@@ -7,7 +7,7 @@ name = "resolve-time-tracker"
 version = "0.1.2a1"
 description = "MIT open-source time tracker for DaVinci Resolve Studio."
 readme = "README.md"
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.14"
 license = "MIT"
 authors = [
   { name = "Resolve Time Tracker contributors" }
@@ -25,7 +25,7 @@ dependencies = [
 ]
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 # The default rules before ruff 0.16+ widened them. Adopting more rules is its own change.
