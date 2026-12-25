@@ -123,6 +123,10 @@
         "allowCompoundComponents": true
       }
     ],
-    "no-useless-assignment": "error"
+    "no-useless-assignment": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error"
   }
 }
