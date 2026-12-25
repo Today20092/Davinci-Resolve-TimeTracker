@@ -1,7 +1,12 @@
 export type Status = {
   connection: string
   tracking_status:
-    "active" | "idle" | "paused" | "resolve_closed" | "stale" | "error"
+    | "active"
+    | "idle"
+    | "paused"
+    | "resolve_closed"
+    | "stale"
+    | "error"
   project: string
   page: string
   state: string
@@ -117,7 +122,10 @@ export function createSidecarClient({
   fetch?: Fetch
   eventSource?: EventSourceConstructor
 } = {}) {
-  async function request<T>(path: string, init?: Omit<RequestInit, "headers">): Promise<T> {
+  async function request<T>(
+    path: string,
+    init?: Omit<RequestInit, "headers">
+  ): Promise<T> {
     const response = await fetchRequest(`${baseUrl}${path}`, {
       ...init,
       headers: {
