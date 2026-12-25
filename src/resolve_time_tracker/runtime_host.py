@@ -169,7 +169,7 @@ def run_managed(db_path: Path, *, tracked=False, dashboard_pid=None, port=0):
                     except ValueError:
                         detail = "Existing runtime rejected the launch"
                     raise LaunchError(str(detail)) from exc
-                except (OSError, ValueError, KeyError):
+                except OSError, ValueError, KeyError:
                     if attempt == 99:
                         raise LaunchError(
                             "Existing tracker did not respond. Close it and launch again."

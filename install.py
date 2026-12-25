@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 REPO_URL = "https://github.com/Today20092/Davinci-Resolve-TimeTracker.git"
-PYTHON_VERSION = "3.13"
+PYTHON_VERSION = "3.15"
 STARTUP_SCRIPT_NAME = "ResolveTimeTrackerBackground.cmd"
 
 
@@ -86,7 +86,7 @@ def uv_command() -> list[str] | None:
         return [uv]
     try:
         run([sys.executable, "-m", "uv", "--version"])
-    except (subprocess.CalledProcessError, OSError):
+    except subprocess.CalledProcessError, OSError:
         return None
     return [sys.executable, "-m", "uv"]
 

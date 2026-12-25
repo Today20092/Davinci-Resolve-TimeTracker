@@ -16,7 +16,7 @@ Resolve Time Tracker is an open-source time tracker for DaVinci Resolve Studio. 
 
 <a id="requirements"></a>
 
-DaVinci Resolve Studio is required. The source setup also needs Git, uv, Python 3.13, and Node.js with the pinned pnpm version.
+DaVinci Resolve Studio is required. The source setup also needs Git, uv, Python 3.15, and Node.js with the pinned pnpm version.
 
 Open the release page below, expand **Assets**, and download **Source code**. All platforms use the same source release.
 

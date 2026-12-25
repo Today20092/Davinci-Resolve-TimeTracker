@@ -74,4 +74,4 @@ if [ ! -f "$install_py" ]; then
     fi
 fi
 echo "[bootstrap] Starting Python installer..."
-RESOLVE_TIME_TRACKER_UV="$uv_bin" "$uv_bin" run --python 3.13 --no-project python "$install_py" "$@"
+RESOLVE_TIME_TRACKER_UV="$uv_bin" "$uv_bin" run --python 3.15 --no-project python "$install_py" "$@"

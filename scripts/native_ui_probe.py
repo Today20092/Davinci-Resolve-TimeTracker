@@ -43,7 +43,7 @@ def run_probe(
                 with module.connect(":memory:") as connection:
                     connection.execute("SELECT 1").fetchone()
             capabilities[name] = True
-        except (ImportError, OSError):
+        except ImportError, OSError:
             capabilities[name] = False
     report: dict[str, Any] = {
         "window_id": WINDOW_ID,

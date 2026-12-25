@@ -307,7 +307,7 @@ def _run_text(command: list[str]) -> str | None:
         return subprocess.check_output(
             command, text=True, stderr=subprocess.DEVNULL, timeout=2
         )
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return None
 
 
