@@ -19,7 +19,7 @@ Fetch before choosing a base. Use `git pull --ff-only` to advance a local `main`
 | --- | --- |
 | Pull request, push to `main`, any tag | [CI](../.github/workflows/ci.yml): Python format, lint and pytest; frontend tests, lint and build, on Windows and Ubuntu |
 | `v*` tag | [Release automation](../.github/workflows/release.yml) creates draft notes |
-| Monthly | [Dependabot](../.github/dependabot.yml) opens one grouped minor-and-patch PR per ecosystem; majors one PR each. [Auto-merge](../.github/workflows/dependabot-auto-merge.yml) queues minor and patch PRs; majors wait for a person |
+| Monthly | [Dependabot](../.github/dependabot.yml) opens one grouped minor-and-patch PR per ecosystem; majors one PR each. [Auto-merge](../.github/workflows/dependabot-auto-merge.yml) queues minor and patch PRs. The owner's nightly `update-sweep` workflow (T3 Code, on the Dell) merges green minor and patch PRs as the owner, approved 2026-12-24, sends failing ones to an agent, and asks the owner about majors. To keep it off a PR, add the `needs-owner` label or make it a draft. |
 
 Follow the [release policy](releasing.md) for versions and publication. A merge and a published release are separate actions.
 
