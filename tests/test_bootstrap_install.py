@@ -202,13 +202,13 @@ class BootstrapInstallTest(unittest.TestCase):
 
         self.assertEqual(
             [
-                call(["uv", "sync", "--python", "3.13"], cwd=source),
+                call(["uv", "sync", "--python", "3.15"], cwd=source),
                 call(
                     [
                         "uv",
                         "run",
                         "--python",
-                        "3.13",
+                        "3.15",
                         "scripts/install_resolve_menu.py",
                     ],
                     cwd=source,
@@ -299,8 +299,8 @@ class BootstrapInstallTest(unittest.TestCase):
         self.assertIn(
             "https://astral.sh/uv/install.sh", (root / "install.sh").read_text()
         )
-        self.assertIn("--python 3.13", (root / "install.ps1").read_text())
-        self.assertIn("--python 3.13", (root / "install.sh").read_text())
+        self.assertIn("--python 3.15", (root / "install.ps1").read_text())
+        self.assertIn("--python 3.15", (root / "install.sh").read_text())
         self.assertIn("--no-project", (root / "install.ps1").read_text())
         self.assertIn("--no-project", (root / "install.sh").read_text())
 

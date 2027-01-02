@@ -103,7 +103,7 @@ def _read_sdk(connection, module_path, parent_pid):
                 result = None
                 error = type(exc).__name__
             connection.send((result, error, bridge.diagnostics()))
-    except (EOFError, OSError):
+    except EOFError, OSError:
         pass
     finally:
         bridge.close()
@@ -255,7 +255,7 @@ class IsolatedResolveBridge:
             if not self._pending and connection is not None:
                 try:
                     connection.send(None)
-                except (EOFError, OSError):
+                except EOFError, OSError:
                     pass
                 process.join(timeout=0.2)
             if process.is_alive():

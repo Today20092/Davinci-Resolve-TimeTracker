@@ -460,7 +460,7 @@ def main():
                         f"http://127.0.0.1:{info['port']}/health", timeout=0.2
                     ):
                         break
-                except (OSError, ValueError):
+                except OSError, ValueError:
                     if time.monotonic() > deadline:
                         raise RuntimeError("Benchmark startup timed out")
                     time.sleep(0.05)

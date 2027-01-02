@@ -75,7 +75,7 @@ if (-not (Test-Path $installPy)) {
 }
 Write-Host "[bootstrap] Starting Python installer..."
 try {
-    & $uv run --python 3.13 --no-project python $installPy @args
+    & $uv run --python 3.15 --no-project python $installPy @args
     if ($LASTEXITCODE -ne 0) {
         throw "The Python installer exited with code $LASTEXITCODE."
     }

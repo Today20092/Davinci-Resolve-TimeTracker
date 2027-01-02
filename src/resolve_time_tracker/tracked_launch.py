@@ -141,7 +141,7 @@ def find_running_resolve() -> int | None:
                 timeout=2,
             )
             return int(output.splitlines()[0]) if output.strip() else None
-        except (OSError, subprocess.SubprocessError, ValueError):
+        except OSError, subprocess.SubprocessError, ValueError:
             return None
     try:
         output = subprocess.check_output(
@@ -150,7 +150,7 @@ def find_running_resolve() -> int | None:
             timeout=2,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return None
     for row in csv.reader(output.splitlines()):
         if len(row) > 1 and row[0].lower() == "resolve.exe":

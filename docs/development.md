@@ -7,7 +7,7 @@
 - Node.js with pnpm, using the version pinned in `frontend/package.json`
 - DaVinci Resolve Studio for live integration testing
 
-The project supports Python 3.11 through 3.13. Installer and development examples use Python 3.13.
+The project supports Python 3.15 or newer. Installer and development examples use Python 3.15.
 
 ## Repository Map
 
@@ -26,7 +26,7 @@ uninstall.* User-facing uninstallers
 From the repository root:
 
 ```powershell
-uv sync --python 3.13
+uv sync --python 3.15
 cd frontend
 pnpm install --frozen-lockfile
 cd ..
@@ -39,14 +39,14 @@ cd frontend
 pnpm run desktop:dev
 ```
 
-Electron opens the dashboard and connects to the shared runtime. Start a tracked editing session with `uv run --python 3.13 scripts/ResolveTimeTracker.py --tracked-launch`. Without tracking, the dashboard starts temporary read-only reporting.
+Electron opens the dashboard and connects to the shared runtime. Start a tracked editing session with `uv run --python 3.15 scripts/ResolveTimeTracker.py --tracked-launch`. Without tracking, the dashboard starts temporary read-only reporting.
 
 ### Launch development mode from Resolve
 
 Install this checkout's Resolve menu entries:
 
 ```powershell
-uv run --python 3.13 scripts/install_resolve_menu.py
+uv run --python 3.15 scripts/install_resolve_menu.py
 ```
 
 Restart Resolve, then choose **Workspace > Scripts > ResolveTimeTrackerDevMenu**. This starts Vite and Electron in development mode, so frontend source changes hot-reload without rebuilding `frontend/dist`.
@@ -60,9 +60,9 @@ If the development entry is missing, rerun the installer above and restart Resol
 Python, from the repository root:
 
 ```powershell
-uv run --python 3.13 ruff format --check .
-uv run --python 3.13 ruff check .
-uv run --python 3.13 -m pytest -q
+uv run --python 3.15 ruff format --check .
+uv run --python 3.15 ruff check .
+uv run --python 3.15 -m pytest -q
 ```
 
 Frontend, from `frontend/`:
@@ -74,14 +74,14 @@ pnpm test
 pnpm run build
 ```
 
-To format files, use `uv run --python 3.13 ruff format <changed-path>` from the repository root, or `pnpm run format` from `frontend/`. These commands modify files; review their diff before committing.
+To format files, use `uv run --python 3.15 ruff format <changed-path>` from the repository root, or `pnpm run format` from `frontend/`. These commands modify files; review their diff before committing.
 
 ### Focused Tests
 
 Run the runtime tracking test file from the repository root:
 
 ```powershell
-uv run --python 3.13 -m pytest -q tests/test_runtime_tracking.py
+uv run --python 3.15 -m pytest -q tests/test_runtime_tracking.py
 ```
 
 Replace the path with the relevant test file. See [pytest test selection](https://docs.pytest.org/en/stable/how-to/usage.html#specifying-which-tests-to-run) for selecting a single test. Run the complete checks above before integration.
@@ -97,7 +97,7 @@ The database's `.runtime.json` file contains a private lifecycle token. Exclude 
 Start the Python API and tracker without Electron:
 
 ```powershell
-uv run --python 3.13 scripts/ResolveTimeTracker.py --tracked-launch
+uv run --python 3.15 scripts/ResolveTimeTracker.py --tracked-launch
 ```
 
 The runtime publishes its loopback port in `tracker.runtime.json` beside the database. That file contains a private lifecycle token; do not share it. No fixed port or dormant watcher is needed.
@@ -110,7 +110,7 @@ pnpm run build
 pnpm run desktop:smoke
 ```
 
-Run the five-minute synthetic benchmark with `uv run --python 3.13 scripts/benchmark_runtime.py --output benchmark-runtime.json`. It measures the real runtime with synthetic Active Work, not Resolve scripting performance. The temporary database and simulated Resolve process are discarded. CPU and memory are reported, not CI thresholds.
+Run the five-minute synthetic benchmark with `uv run --python 3.15 scripts/benchmark_runtime.py --output benchmark-runtime.json`. It measures the real runtime with synthetic Active Work, not Resolve scripting performance. The temporary database and simulated Resolve process are discarded. CPU and memory are reported, not CI thresholds.
 
 ## Architecture
 

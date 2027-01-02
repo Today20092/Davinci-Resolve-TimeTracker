@@ -10,7 +10,7 @@ if (-not $uv) {
     ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 if (-not $uv) {
-    throw "uv was not found. Reinstall uv or run uninstall.py with Python 3.11+."
+    throw "uv was not found. Reinstall uv or run uninstall.py with Python 3.15+."
 }
 
 $uninstallPy = Join-Path $PSScriptRoot "uninstall.py"
@@ -19,7 +19,7 @@ if (-not (Test-Path $uninstallPy)) {
     Invoke-WebRequest -Uri $UninstallPyUrl -OutFile $uninstallPy
 }
 
-& $uv run --python 3.13 --no-project python $uninstallPy @args
+& $uv run --python 3.15 --no-project python $uninstallPy @args
 if ($LASTEXITCODE -ne 0) {
     throw "The uninstaller exited with code $LASTEXITCODE."
 }
